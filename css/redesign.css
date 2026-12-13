@@ -1210,6 +1210,13 @@ footer .wrap{justify-content:center;text-align:center}
 .cta .review-form .consent-wrap .field-error{margin-top:6px}
 .cta .review-form.is-locked .consent{opacity:.42;pointer-events:none;transition:opacity .35s ease}
 .cta .review-form.sent .form-status{color:#fff;font-weight:600}
+/* Phones: the browser paints a strip of its own above the keyboard, and behind
+   the gesture bar, in the page's background colour. Against the navy form that
+   strip showed as a white box (Brave on Android, Dec 13, 2026). On this page the
+   page background is navy on phones; the header and footer keep their own. */
+@media (max-width:760px){
+  body.review-page{background:var(--navy)}
+}
 /* Review page arrival: the home hero's entrance (heroIn, same curve). The
    heading comes in first and the form's lines follow one at a time. Like the
    hero it waits for the fonts, and `backwards` hands each line back to the
