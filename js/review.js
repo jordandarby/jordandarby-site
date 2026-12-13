@@ -33,7 +33,7 @@
   };
 
   // Each check: the element that shows the note, the input to focus, and the problem.
-  // Only the required fields are checked: the business line and the case study box are optional.
+  // Only the required fields are checked: the business line is optional.
   var textFields = [].slice.call(form.querySelectorAll('.field input[required], .field textarea[required]'));
   var consent = form.querySelector('input[name="permission"]');
   var checks = [];
