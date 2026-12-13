@@ -28,12 +28,12 @@
 
   var notes = {
     name: 'Please add your name',
+    business: 'Please add your business and role',
     review: 'Please write a few words',
     permission: 'Please tick this so I can share your words'
   };
 
   // Each check: the element that shows the note, the input to focus, and the problem.
-  // Only the required fields are checked: the business line is optional.
   var textFields = [].slice.call(form.querySelectorAll('.field input[required], .field textarea[required]'));
   var consent = form.querySelector('input[name="permission"]');
   var checks = [];
