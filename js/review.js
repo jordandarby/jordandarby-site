@@ -26,11 +26,13 @@
   var pending = false;
   form.noValidate = true;
 
+  // One word under any field left empty.
   var notes = {
-    name: 'Please add your name',
-    business: 'Please add your business and role',
-    review: 'Please write a few words',
-    permission: 'Please tick this so I can share your words'
+    name: 'Required',
+    business: 'Required',
+    role: 'Required',
+    review: 'Required',
+    permission: 'Required'
   };
 
   // Each check: the element that shows the note, the input to focus, and the problem.
