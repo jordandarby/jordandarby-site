@@ -1202,10 +1202,29 @@ footer .wrap{justify-content:center;text-align:center}
 #review h1{font-size:clamp(2.2rem,4vw,3rem);line-height:1.15;color:#fff}
 .cta .review-form .consent{display:flex;flex-direction:row;align-items:flex-start;gap:12px;font-size:1rem;font-weight:500;line-height:1.5;color:#C9D1E0;cursor:pointer}
 .cta .review-form .consent input{flex:none;width:24px;height:24px;margin:1px 0 0;padding:0;border:0;background:none;accent-color:var(--orange);cursor:pointer}
+/* The text fields' focus line does not belong on the tick box: after a click it
+   stayed under the box as a stray orange line. Keyboard focus gets a ring instead. */
+.cta .review-form .consent input:focus{box-shadow:none}
+.cta .review-form .consent input:focus-visible{outline:2px solid var(--orange);outline-offset:2px}
 .cta .review-form .consent-wrap.has-error .consent{color:var(--error)}
 .cta .review-form .consent-wrap .field-error{margin-top:6px}
 .cta .review-form.is-locked .consent{opacity:.42;pointer-events:none;transition:opacity .35s ease}
 .cta .review-form.sent .form-status{color:#fff;font-weight:600}
+/* Review page arrival: the home hero's entrance (heroIn, same curve). The
+   heading comes in first and the form's lines follow one at a time. Like the
+   hero it waits for the fonts, and `backwards` hands each line back to the
+   normal cascade when it lands, so the locked and sent states still work. */
+@media (prefers-reduced-motion:no-preference){
+  #review h1{animation:heroIn 1.15s cubic-bezier(.22,.61,.36,1) backwards}
+  #review .review-form > :not(.form-status){animation:heroIn .95s cubic-bezier(.22,.61,.36,1) .64s backwards}
+  #review .review-form > :nth-child(1){animation-delay:.14s}
+  #review .review-form > :nth-child(2){animation-delay:.24s}
+  #review .review-form > :nth-child(3){animation-delay:.34s}
+  #review .review-form > :nth-child(4){animation-delay:.44s}
+  #review .review-form > :nth-child(5){animation-delay:.54s}
+  .fonts-pending #review h1,
+  .fonts-pending #review .review-form > :not(.form-status){animation-play-state:paused}
+}
 @media (max-width:760px){
   #review{padding:48px 0 64px}
   #review .wrap{grid-template-columns:1fr;gap:28px;padding:0 16px}
