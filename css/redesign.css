@@ -1240,5 +1240,5 @@ body.review-page footer{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 }
 @media (max-width:760px){
   #review{padding:48px 0 64px}
-  #review .wrap{grid-template-columns:1fr;gap:28px;padding:0 16px}
+  #review .wrap{grid-template-columns:1fr;gap:48px;padding:0 16px}
 }
