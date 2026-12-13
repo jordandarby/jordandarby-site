@@ -138,7 +138,7 @@
         pending = false;
         var firstName = name.split(/\s+/)[0];
         status.className = 'form-status';
-        status.textContent = 'Thank you, ' + firstName + '! Your review is in. I may be in touch to say thanks properly.';
+        status.textContent = 'Thank you, ' + firstName + '! Your review has been submitted.';
         form.classList.add('sent');
         if (status.scrollIntoView) status.scrollIntoView({ block: 'center', behavior: 'smooth' });
       } else {
