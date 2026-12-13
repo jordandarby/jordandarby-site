@@ -74,14 +74,15 @@
       <div>
         <h1>Leave a review</h1>
       </div>
+      <!-- The name of each field is also its label in the email Formspree sends, so they are plain words. -->
       <form class="review-form" action="https://formspree.io/f/mdeedazk" method="POST">
-        <label class="field">First name<input type="text" name="first_name" autocomplete="given-name" maxlength="60" required></label>
-        <label class="field">Last name<input type="text" name="last_name" autocomplete="family-name" maxlength="60" required></label>
-        <label class="field">Business<input type="text" name="business" autocomplete="organization" maxlength="120" required></label>
-        <label class="field">Role<input type="text" name="role" autocomplete="organization-title" maxlength="80" required></label>
-        <label class="field">Your review<textarea name="review" rows="3" placeholder="What problem did we solve, and how does it feel now?" required></textarea></label>
+        <label class="field">First name<input type="text" name="First name" autocomplete="given-name" maxlength="60" required></label>
+        <label class="field">Last name<input type="text" name="Last name" autocomplete="family-name" maxlength="60" required></label>
+        <label class="field">Business<input type="text" name="Business" autocomplete="organization" maxlength="120" required></label>
+        <label class="field">Role<input type="text" name="Role" autocomplete="organization-title" maxlength="80" required></label>
+        <label class="field">Your review<textarea name="Review" rows="3" placeholder="What problem did we solve, and how does it feel now?" required></textarea></label>
         <div class="consent-wrap">
-          <label class="consent"><input type="checkbox" name="permission" value="Yes, Jordan may share this review and our project, including before-and-after pictures and numbers, with my name and business." required><span>Jordan may share this review and our project, including before-and-after pictures and numbers, with my name and business.</span></label>
+          <label class="consent"><input type="checkbox" name="Permission" value="Yes, Jordan may share this review and our project, including before-and-after pictures and numbers, with my name and business." required><span>Jordan may share this review and our project, including before-and-after pictures and numbers, with my name and business.</span></label>
         </div>
         <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
         <input type="hidden" name="_subject" value="New review">
@@ -99,6 +100,6 @@
 </footer>
 <script src="../js/main.js?v=196"></script>
 <script src="../js/motion.js?v=196" defer></script>
-<script src="../js/review.js?v=206"></script>
+<script src="../js/review.js?v=207"></script>
 </body>
 </html>

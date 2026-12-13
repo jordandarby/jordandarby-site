@@ -1,6 +1,6 @@
-// Review form: first and last name, business, role, review, one permission tick. Our own field notes, AJAX send
-// with a thank-you in place of the form. Same pattern as the contact form in
-// main.js; without JS the form still posts normally.
+// Review form: first and last name, business, role, review, one permission tick. Our own field notes, AJAX send.
+// Once sent, the form stays on screen, locked, and the button itself is the confirmation and the thanks.
+// Same pattern as the contact form in main.js; without JS the form still posts normally.
 (function () {
   var form = document.querySelector('.review-form');
   if (!form) return;
@@ -22,33 +22,26 @@
   var fail = 'Something went wrong. Please try again, or message me on LinkedIn.';
   var btn = form.querySelector('button[type="submit"]');
   var btnHTML = btn.innerHTML;
-  var sentHTML = 'Sent!<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
+  var sentHTML = 'Sent. Thank you!<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg>';
   var pending = false;
   form.noValidate = true;
 
   // One word under any field left empty.
-  var notes = {
-    first_name: 'Required',
-    last_name: 'Required',
-    business: 'Required',
-    role: 'Required',
-    review: 'Required',
-    permission: 'Required'
-  };
+  var REQUIRED = 'Required';
 
   // Each check: the element that shows the note, the input to focus, and the problem.
   var textFields = [].slice.call(form.querySelectorAll('.field input[required], .field textarea[required]'));
-  var consent = form.querySelector('input[name="permission"]');
+  var consent = form.querySelector('.consent input');
   var checks = [];
   textFields.forEach(function (f) {
     checks.push({
       key: f.name, holder: f.closest('.field'), focus: f, inputs: [f],
-      problem: function () { return f.value.trim() ? '' : notes[f.name]; }
+      problem: function () { return f.value.trim() ? '' : REQUIRED; }
     });
   });
   checks.push({
-    key: 'permission', holder: form.querySelector('.consent-wrap'), focus: consent, inputs: [consent],
-    problem: function () { return consent.checked ? '' : notes.permission; }
+    key: consent.name, holder: form.querySelector('.consent-wrap'), focus: consent, inputs: [consent],
+    problem: function () { return consent.checked ? '' : REQUIRED; }
   });
 
   var showError = function (c, text) {
@@ -62,7 +55,7 @@
     if (!note) {
       note = document.createElement('span');
       note.className = 'field-error';
-      note.id = 'err-' + c.key;
+      note.id = 'err-' + c.key.toLowerCase().replace(/[^a-z0-9]+/g, '-');
       c.holder.appendChild(note);
     }
     note.innerHTML = alertIcon + '<span></span>';
@@ -119,8 +112,8 @@
       return;
     }
 
-    var firstName = form.elements.first_name.value.trim();
-    var name = firstName + ' ' + form.elements.last_name.value.trim();
+    var firstName = form.elements['First name'].value.trim();
+    var name = firstName + ' ' + form.elements['Last name'].value.trim();
     form.elements._subject.value = 'Review from ' + name;
     // FormData is read before the fields lock, since disabled inputs are not sent.
     var data = new FormData(form);
@@ -139,11 +132,10 @@
       headers: { 'Accept': 'application/json' }
     }).then(function (r) {
       if (r.ok) {
-        pending = false;
-        status.className = 'form-status';
-        status.textContent = 'Thank you, ' + firstName + '! Your review has been submitted.';
-        form.classList.add('sent');
-        if (status.scrollIntoView) status.scrollIntoView({ block: 'center', behavior: 'smooth' });
+        // Stays locked with the green button showing: nothing swaps, and it cannot be sent twice.
+        // `pending` is left on so a second submit is ignored. The line below is for screen readers only.
+        status.className = 'form-status sr-only';
+        status.textContent = 'Thank you, ' + firstName + '. Your review has been sent.';
       } else {
         return r.json().then(function (d) {
           var e0 = d && d.errors && d.errors[0];
