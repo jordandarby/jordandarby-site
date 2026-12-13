@@ -1217,6 +1217,11 @@ footer .wrap{justify-content:center;text-align:center}
 @media (max-width:760px){
   body.review-page{background:var(--navy)}
 }
+/* The review page opts in to drawing to the screen edge (viewport-fit=cover in
+   review/index.html). In return it keeps its own content clear of a notch in
+   landscape and of the gesture bar at the bottom. Both insets are 0 elsewhere. */
+body.review-page{padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+body.review-page footer{padding-bottom:calc(34px + env(safe-area-inset-bottom))}
 /* Review page arrival: the home hero's entrance (heroIn, same curve). The
    heading comes in first and the form's lines follow one at a time. Like the
    hero it waits for the fonts, and `backwards` hands each line back to the
