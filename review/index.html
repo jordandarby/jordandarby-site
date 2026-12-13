@@ -47,7 +47,7 @@
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/poppins-700-latin.woff2">
 <link rel="preload" as="font" type="font/woff2" crossorigin href="../fonts/poppins-500-latin.woff2">
 <link rel="stylesheet" href="../css/style.css?v=196">
-<link rel="stylesheet" href="../css/redesign.css?v=197">
+<link rel="stylesheet" href="../css/redesign.css?v=198">
 <link rel="stylesheet" href="../css/motion.css?v=196">
 <noscript><style>.reveal{opacity:1;transform:none}</style></noscript>
 </head>
@@ -75,7 +75,8 @@
         <h1>Leave a review</h1>
       </div>
       <form class="review-form" action="https://formspree.io/f/mdeedazk" method="POST">
-        <label class="field">Your name<input type="text" name="name" autocomplete="name" maxlength="120" required></label>
+        <label class="field">First name<input type="text" name="first_name" autocomplete="given-name" maxlength="60" required></label>
+        <label class="field">Last name<input type="text" name="last_name" autocomplete="family-name" maxlength="60" required></label>
         <label class="field">Business<input type="text" name="business" autocomplete="organization" maxlength="120" required></label>
         <label class="field">Role<input type="text" name="role" autocomplete="organization-title" maxlength="80" required></label>
         <label class="field">Your review<textarea name="review" rows="3" placeholder="What problem did we solve, and how does it feel now?" required></textarea></label>
@@ -98,6 +99,6 @@
 </footer>
 <script src="../js/main.js?v=196"></script>
 <script src="../js/motion.js?v=196" defer></script>
-<script src="../js/review.js?v=205"></script>
+<script src="../js/review.js?v=206"></script>
 </body>
 </html>

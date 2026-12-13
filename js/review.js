@@ -1,4 +1,4 @@
-// Review form: name, review, two permission ticks. Our own field notes, AJAX send
+// Review form: first and last name, business, role, review, one permission tick. Our own field notes, AJAX send
 // with a thank-you in place of the form. Same pattern as the contact form in
 // main.js; without JS the form still posts normally.
 (function () {
@@ -28,7 +28,8 @@
 
   // One word under any field left empty.
   var notes = {
-    name: 'Required',
+    first_name: 'Required',
+    last_name: 'Required',
     business: 'Required',
     role: 'Required',
     review: 'Required',
@@ -118,7 +119,8 @@
       return;
     }
 
-    var name = form.elements.name.value.trim();
+    var firstName = form.elements.first_name.value.trim();
+    var name = firstName + ' ' + form.elements.last_name.value.trim();
     form.elements._subject.value = 'Review from ' + name;
     // FormData is read before the fields lock, since disabled inputs are not sent.
     var data = new FormData(form);
@@ -138,7 +140,6 @@
     }).then(function (r) {
       if (r.ok) {
         pending = false;
-        var firstName = name.split(/\s+/)[0];
         status.className = 'form-status';
         status.textContent = 'Thank you, ' + firstName + '! Your review has been submitted.';
         form.classList.add('sent');
